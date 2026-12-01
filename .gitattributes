@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.pdf binary
+*.png binary
+
+# PSeInt for Windows reads and writes ISO-8859-1 with CRLF line endings.
+# Git stores the .psc files as UTF-8 (so GitHub shows the accents correctly) and
+# writes them back as ISO-8859-1/CRLF on checkout, so they open fine in PSeInt.
+*.psc text working-tree-encoding=ISO-8859-1 eol=crlf linguist-language=Text

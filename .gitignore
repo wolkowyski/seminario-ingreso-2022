@@ -1,0 +1,8 @@
+# PSeInt interpreter downloaded by the test script
+.pseint/
+
+# Editors / OS
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
