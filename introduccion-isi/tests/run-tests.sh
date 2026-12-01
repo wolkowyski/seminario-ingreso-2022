@@ -33,6 +33,8 @@ fi
 flexible=(--nouser "--profile=$pseint_home/perfiles/Flexible")
 strict=("${flexible[@]}" --force_define_vars=1 --force_init_vars=1 --force_semicolon=1
         --lazy_syntax=0 --overload_equal=0)
+# They also have to load with PSeInt's own "Estricto" profile.
+estricto=(--nouser "--profile=$pseint_home/perfiles/Estricto")
 
 # The .psc files are ISO-8859-1 on disk (see .gitattributes); the cases are UTF-8.
 run() {
@@ -48,7 +50,7 @@ pass() { passed=$((passed + 1)); }
 
 # 1. Syntax: every program has to load without errors.
 while IFS= read -r -d '' source; do
-    output="$(run "$source" /dev/null --norun "${strict[@]}")"
+    output="$(run "$source" /dev/null --norun "${strict[@]}"; run "$source" /dev/null --norun "${estricto[@]}")"
     if [[ -n "$output" ]]; then fail "syntax ${source#"$repo"/}"; echo "$output" | sed 's/^/      /'; else pass; fi
 done < <(find "$root" -name '*.psc' -not -path "$here/*" -print0 | sort -z)
 
