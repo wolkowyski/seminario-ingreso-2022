@@ -69,12 +69,12 @@ Lo entregado está intacto en `entrega-2022/`. Las versiones mantenidas corrigen
 
 ## Sobre la codificación de los `.psc`
 
-PSeInt para Windows guarda los archivos en ISO-8859-1 con fin de línea CRLF. Si se suben así, GitHub muestra mal los acentos; si se convierten a UTF-8, PSeInt muestra mal los acentos al abrirlos. [`.gitattributes`](.gitattributes) resuelve las dos cosas con `working-tree-encoding`:
+PSeInt para Windows guarda los archivos en ISO-8859-1 con fin de línea CRLF, mientras que GitHub y la mayoría de las herramientas actuales trabajan en UTF-8. [`.gitattributes`](.gitattributes) usa `working-tree-encoding` para que los `.psc` estén bien en los dos lados:
 
-- en el repositorio los `.psc` están en UTF-8, así que GitHub los muestra bien;
-- al clonar, Git los escribe en ISO-8859-1 con CRLF, así que PSeInt los abre bien.
+- en el repositorio están en UTF-8, que es lo que muestra GitHub;
+- al clonar con Git, se escriben en ISO-8859-1 con CRLF, que es lo que espera PSeInt.
 
-Los originales de `entrega-2022/` quedan byte a byte iguales a los entregados.
+Al clonar, los originales de `entrega-2022/` quedan byte a byte iguales a los entregados. El botón **Download ZIP** de GitHub no aplica esta conversión y baja los `.psc` en UTF-8. Para abrirlos en PSeInt sin problemas con los acentos, conviene clonar el repositorio o bajar el zip del [release](https://github.com/wolkowyski/seminario-ingreso-2022/releases/latest), que tiene la entrega original tal cual.
 
 ## Matemática y Física
 
