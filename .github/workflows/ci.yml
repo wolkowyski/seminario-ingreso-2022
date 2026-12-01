@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  pseint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Cache PSeInt
+        uses: actions/cache@v4
+        with:
+          path: .pseint
+          key: pseint-${{ hashFiles('introduccion-isi/tests/get-pseint.sh') }}
+
+      - name: Download PSeInt
+        run: introduccion-isi/tests/get-pseint.sh
+
+      - name: Run the programs and compare their output
+        run: introduccion-isi/tests/run-tests.sh
