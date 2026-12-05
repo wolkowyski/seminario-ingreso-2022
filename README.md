@@ -14,6 +14,8 @@ Trabajos del **Seminario Universitario de Ingreso** a Ingeniería en Sistemas de
 
 Todos los programas se ejecutan en GitHub Actions con el intérprete oficial de PSeInt, y su salida se compara con la esperada.
 
+![El ejercicio 14 de la guía en PSeInt y su ejecución con el ejemplo del enunciado, el Maxikiosco dando el vuelto y las pruebas pasando](docs/capturas/plazo-fijo-y-pruebas.png)
+
 ## Contenido
 
 ```text
@@ -50,6 +52,15 @@ En Windows con Git Bash, anteponer `MSYS_NO_PATHCONV=1`. En Linux alcanza con co
    - los de la entrega, con el perfil Flexible tal cual.
 2. **Comportamiento.** Ejecuta cada caso de [`tests/casos`](introduccion-isi/tests/casos): le pasa las entradas del `.in` y compara la salida con el `.out`.
 
+```mermaid
+flowchart LR
+    G["get-pseint.sh<br/>PSeInt 20250314<br/>verificado con SHA-256"] --> S
+    M["20 programas mantenidos"] -->|"perfil Estricto y<br/>Flexible exigente"| S{{"1. Sintaxis<br/>32 programas, --norun"}}
+    E["12 programas de la entrega"] -->|"perfil Flexible"| S
+    S --> B{{"2. Comportamiento<br/>52 casos .in → .out<br/>de los mantenidos"}}
+    B --> R(["84 passed, 0 failed<br/>o FAIL con el diff"])
+```
+
 Son 32 programas (20 mantenidos y 12 de la entrega) y 52 casos. Los valores de los casos son los de las pruebas de escritorio de los README, incluidos los ejemplos que da la guía (la fecha 32/04/2011 y el plazo fijo de $5000 a 6 meses).
 
 ## Qué cambió respecto de la entrega
@@ -74,7 +85,21 @@ PSeInt para Windows guarda los archivos en ISO-8859-1 con fin de línea CRLF, mi
 - en el repositorio están en UTF-8, que es lo que muestra GitHub;
 - al clonar con Git, se escriben en ISO-8859-1 con CRLF, que es lo que espera PSeInt.
 
-Al clonar, los originales de `entrega-2022/` quedan byte a byte iguales a los entregados. El botón **Download ZIP** de GitHub no aplica esta conversión y baja los `.psc` en UTF-8. Para abrirlos en PSeInt sin problemas con los acentos, conviene clonar el repositorio o bajar el zip del [release](https://github.com/wolkowyski/seminario-ingreso-2022/releases/latest), que tiene la entrega original tal cual.
+Al clonar, los originales de `entrega-2022/` quedan byte a byte iguales a los entregados. El botón **Download ZIP** de GitHub no aplica esta conversión y baja los `.psc` en UTF-8. Para abrirlos en PSeInt sin problemas con los acentos, conviene clonar el repositorio o bajar los zips de la [última release](https://github.com/wolkowyski/seminario-ingreso-2022/releases/latest):
+
+- `seminario-ingreso-2022-programas-pseint.zip`: los 20 programas mantenidos (guía, práctica e integrador);
+- `seminario-ingreso-2022-entrega-original.zip`: la entrega original tal cual.
+
+Los arma GitHub Actions al publicar cada versión ([`release.yml`](.github/workflows/release.yml)): primero corre las pruebas, después [`check-encoding.sh`](introduccion-isi/tests/check-encoding.sh) confirma que los `.psc` están en ISO-8859-1 con CRLF y, por último, compara cada archivo del zip con el del repositorio. `SHA256SUMS` tiene el hash de cada zip. El CI también corre `check-encoding.sh` en cada push.
+
+## Límites
+
+- **Lo que se prueba son los `.psc`.** El pseudocódigo con el formato de la cátedra (`Acción … es`), los diagramas de flujo y las pruebas de escritorio de los README no se ejecutan: los revisé a mano. Los casos de prueba usan los mismos valores que esas pruebas de escritorio y dan los mismos resultados.
+- **Las pruebas usan PSeInt para Linux.** Es la misma versión (20250314) que la de Windows, pero en Windows no hay pruebas automáticas.
+- **Si en un `Leer` numérico se escribe una letra, PSeInt corta** con `ERROR 120: No coinciden los tipos`. Los programas validan rangos (horas negativas, divisor cero, día fuera de 1 a 7), pero no ese caso.
+- **La entrega original no se corrige.** De los programas de `entrega-2022/` solo se comprueba que carguen con el perfil Flexible. Sus errores (los de la tabla de [`practica/README.md`](introduccion-isi/practica/README.md)) siguen ahí a propósito.
+- **El ejercicio 6 controla solo lo que pide la guía:** día hasta 31, mes hasta 12 y año hasta 2022. No sabe cuántos días tiene cada mes, así que el 31/04 lo da por correcto.
+- **Del taller 4 de Comunicación Lingüística no quedó copia:** era un muro de Padlet grupal.
 
 ## Matemática y Física
 
