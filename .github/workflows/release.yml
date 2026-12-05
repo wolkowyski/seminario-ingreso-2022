@@ -1,0 +1,70 @@
+name: Release
+
+# A v* tag builds the zips with the .psc files ready for PSeInt for Windows
+# (ISO-8859-1 with CRLF, which is what the checkout writes; see .gitattributes) and
+# creates a draft release with them. GitHub's "Download ZIP" gives them in UTF-8.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  zips:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      - name: Cache PSeInt
+        uses: actions/cache@v6.1.0
+        with:
+          path: .pseint
+          key: pseint-${{ hashFiles('introduccion-isi/tests/get-pseint.sh') }}
+
+      - name: Test the programs and the encoding before packing them
+        run: |
+          introduccion-isi/tests/get-pseint.sh
+          introduccion-isi/tests/run-tests.sh
+          introduccion-isi/tests/check-encoding.sh
+
+      - name: Build the zips
+        run: |
+          mkdir dist
+          python3 - <<'EOF'
+          import pathlib, zipfile
+          def pack(name, files):
+              with zipfile.ZipFile(f"dist/{name}", "w", zipfile.ZIP_DEFLATED) as z:
+                  for f in sorted(files):
+                      z.write(f, f.as_posix())
+              print(name, len(files), "files")
+          root = pathlib.Path("introduccion-isi")
+          pack("seminario-ingreso-2022-programas-pseint.zip",
+               [p for d in ("guia", "practica", "integrador") for p in (root / d).glob("*.psc")])
+          pack("seminario-ingreso-2022-entrega-original.zip",
+               [p for p in pathlib.Path("entrega-2022").rglob("*") if p.is_file()])
+          EOF
+          (cd dist && sha256sum *.zip > SHA256SUMS)
+          cat dist/SHA256SUMS
+
+      - name: Check that the zips have the same bytes as the checkout
+        run: |
+          for z in dist/*.zip; do
+            rm -rf /tmp/unzipped && mkdir /tmp/unzipped && unzip -q "$z" -d /tmp/unzipped
+            (cd /tmp/unzipped && find . -type f -print0) | while IFS= read -r -d '' f; do
+              cmp "/tmp/unzipped/$f" "$f" || exit 1
+            done
+          done
+          echo "zip contents match the checked-out files"
+
+      - uses: softprops/action-gh-release@v3.0.5
+        if: startsWith(github.ref, 'refs/tags/')
+        with:
+          draft: true
+          files: |
+            dist/*.zip
+            dist/SHA256SUMS

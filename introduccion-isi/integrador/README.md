@@ -2,13 +2,7 @@
 
 Proyecto integrador grupal del módulo Introducción a ISI. Corresponde al **escenario 2** de los [escenarios de la cátedra](../../docs/catedra/introduccion-isi/Escenarios%20del%20trabajo%20integrador.pdf).
 
-**Grupo 2, comisión 7**, a cargo del profesor Carlos Ángel Ferrero. Integrantes:
-
-- Juan Amaro Arce Viuela
-- Ariana Belén Beretta
-- Tiago Valentín Escalante Mongelos
-- Braian Leonel Wolkowyski
-- Elías Zurlo Mora
+Trabajo del **Grupo 2** (comisión 7, profesor Carlos Ángel Ferrero) · Braian Wolkowyski
 
 La entrega original (informe con análisis, pseudocódigo, archivo de PSeInt y diagrama de flujo hecho en Visio) está en [`entrega-2022/introduccion-isi/trabajo-integrador-grupo-2`](../../entrega-2022/introduccion-isi/trabajo-integrador-grupo-2).
 
