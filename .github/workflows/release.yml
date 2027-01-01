@@ -61,7 +61,7 @@ jobs:
           done
           echo "zip contents match the checked-out files"
 
-      - uses: softprops/action-gh-release@v3.0.5
+      - uses: softprops/action-gh-release@v3.1.1
         if: startsWith(github.ref, 'refs/tags/')
         with:
           draft: true
